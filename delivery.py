@@ -82,6 +82,13 @@ def deliver_batch(jobs, sender, initialized, backend, history):
             initialized[source] = backend.source_is_initialized(source)
         if str(job["id"]) in history.ids or canonical_url(job.get("url")) in history.urls:
             continue
+        # Description export is auxiliary: a storage outage must not suppress alerts.
+        if backend.use_supabase() and job.get('description'):
+            try:
+                from report_storage import save_evidence
+                save_evidence(job)
+            except Exception:
+                print('::warning::Saved description unavailable for export; job alert continues')
         if not initialized[source]:
             backend.save_job(job)
             history.add([{"job_id": job["id"], "url": job.get("url")}])
