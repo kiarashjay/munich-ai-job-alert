@@ -1,0 +1,47 @@
+name: Maryam daily job descriptions
+on:
+  workflow_dispatch:
+    inputs:
+      post:
+        description: Send the completed daily batch to Maryam Telegram
+        type: boolean
+        default: false
+      window_end:
+        description: Original scheduled cutoff (ISO timestamp), leave empty for latest completed window
+        type: string
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: maryam-daily-job-export
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      EXPORT_POST: ${{ inputs.post }}
+      EXPORT_END: ${{ inputs.window_end }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - name: Verify private report storage
+        run: python -c 'from report_storage import verify_storage; verify_storage()'
+      - name: Export saved descriptions without source or AI requests
+        run: |
+          args=()
+          if [ "$EXPORT_POST" = "true" ]; then
+            args+=(--post)
+          fi
+          if [ -n "$EXPORT_END" ]; then
+            args+=(--window-end "$EXPORT_END")
+          fi
+          python -m scripts.daily_job_export "${args[@]}"
+      # Do not publish the selected job list or full descriptions as artifacts.

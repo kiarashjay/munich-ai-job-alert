@@ -20,3 +20,15 @@ The function uses invoker security in a non-exposed schema; only the cron owner 
 ## Rollback
 
 Pause only `maryam-job-radar` and `maryam-job-radar-watchdog`, then revert the scheduling PR. Leave Arash's jobs and Vault token intact. Never reset either radar's notification history or remove delivery claims. The pre-optimization baseline remains available.
+
+## Twelve-hour Telegram text batches
+
+`daily-job-export.yml` exports confirmed job alerts from consecutive Berlin windows ending at 11:30 and 23:30. The first automatic cutoff is 7 December 2026 at 23:30 Berlin. A late worker receives the original cutoff so a delay cannot change the selected window. Empty windows still produce a TXT file.
+
+New alert candidates keep their source text in the private `maryam-job-reports` Storage bucket using the existing database secret. The original jobs table, source initialization and delivery claims remain unchanged. Export selection uses `alerted_at`; delivery reservations and watchdog messages are excluded. Both AI and side-job alerts are included. Descriptions unavailable before activation, missing publication dates and short source text are explicitly labelled. No new source or AI requests occur during export. Evidence failures warn without suppressing ordinary job alerts.
+
+Report reservations use atomic create-only Storage objects per cutoff. A timeout retains the reservation and is never automatically retried. Reports and evidence are never uploaded as public GitHub artifacts. The private evidence and reservation objects must not be deleted to retry a delivery without first investigating Telegram.
+
+The scheduler installer creates `maryam-daily-job-export` paused. After deploying, call `radar_scheduler.dispatch_maryam_daily_export(true, false)` for a preview, verify HTTP 204 and a successful workflow with private storage roundtrip checks, then enable that cron job. A preview sends no Telegram message and reserves no reporting period. Normal GitHub runner startup may delay actual arrival after the scheduled dispatch.
+
+Rollback: pause only `maryam-daily-job-export` and revert this change. Preserve report reservations, saved evidence and the existing job notification history.

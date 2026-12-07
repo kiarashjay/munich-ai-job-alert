@@ -730,7 +730,9 @@ def main():
                         "score": score,
                         "matched_skills": matched_skills,
                         "breakdown": breakdown,
-                        "source": company_name
+                        "source": company_name,
+                        "description": full_description,
+                        "posted_at": datetime.fromtimestamp(created_at / 1000, timezone.utc).isoformat() if created_at else ""
                     })
 
         except Exception as error:
@@ -774,6 +776,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "CHECK24"
                 })
 
@@ -812,6 +815,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Hawk"
                 })
 
@@ -850,6 +854,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Ashby"
                 })
 
@@ -888,6 +893,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "NVIDIA Direct Careers",
                     "posted_at": job.get("date_posted", "")
                 })
@@ -927,6 +933,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Yourfirm",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -966,6 +973,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "HeyJobs",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1005,6 +1013,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Fraunhofer Direct Careers",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1044,6 +1053,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "BMW",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1084,6 +1094,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Bosch",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1122,6 +1133,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Munich Re",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1160,6 +1172,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Mercedes-Benz",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1198,6 +1211,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Tech Ladies",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1236,6 +1250,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "DeepL",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1274,6 +1289,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Helsing",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1312,6 +1328,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Mistral AI",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1350,6 +1367,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Tacto",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1388,6 +1406,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "appliedAI",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1426,6 +1445,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Celonis",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1464,6 +1484,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Infineon",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1504,6 +1525,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "SAP",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1544,6 +1566,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Siemens",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1583,6 +1606,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Siemens Energy",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1623,6 +1647,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "Allianz",
                     "posted_at": job.get("posted_at", "")
                 })
@@ -1662,6 +1687,7 @@ def main():
                     "score": score,
                     "matched_skills": matched_skills,
                     "breakdown": breakdown,
+                    "description": job.get("description", ""),
                     "source": "LinkedIn"
                 })
 
