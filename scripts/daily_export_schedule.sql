@@ -12,7 +12,7 @@ BEGIN
     WHERE name='github_maryam_radar_token' LIMIT 1;
   IF github_token IS NULL THEN RAISE EXCEPTION 'Maryam scheduler credential missing'; END IF;
   SELECT net.http_post(
-    url := 'https://api.github.com/repos/maryamjafaria/maryam-job-radar/actions/workflows/daily-job-export.yml/dispatches',
+    url := 'https://api.github.com/repos/maryamkargar67/munich-ai-job-alert/actions/workflows/daily-job-export.yml/dispatches',
     headers := jsonb_build_object('Authorization','Bearer ' || github_token,
       'Accept','application/vnd.github+json','Content-Type','application/json'),
     body := jsonb_build_object('ref','main','inputs',
