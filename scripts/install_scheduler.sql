@@ -19,13 +19,13 @@ begin
     end if;
     select decrypted_secret into github_token
     from vault.decrypted_secrets
-    where name = 'github_maryam_radar_token'
+    where name = 'github_kiarashjay_radar_token'
     limit 1;
     if github_token is null or length(trim(github_token)) = 0 then
-        raise exception 'github_maryam_radar_token is missing in Vault';
+        raise exception 'github_kiarashjay_radar_token is missing in Vault';
     end if;
     select net.http_post(
-        url := 'https://api.github.com/repos/maryamkargar67/munich-ai-job-alert/actions/workflows/' || workflow_file || '/dispatches',
+        url := 'https://api.github.com/repos/kiarashjay/munich-ai-job-alert/actions/workflows/' || workflow_file || '/dispatches',
         headers := jsonb_build_object(
             'Accept', 'application/vnd.github+json',
             'Authorization', 'Bearer ' || github_token,
