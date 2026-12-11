@@ -8,10 +8,10 @@ The watchdog checks the successful `Run job alert` step, not merely a green work
 
 ## Activation
 
-The existing Arash scheduler token returned HTTP 403 for Maryam's repository. It is not modified or reused by this installer.
+The repository was transferred from `maryamkargar67` to `kiarashjay`; its stable repository ID is `1336331805`. GitHub redirects the old address to this same repository. The existing Supabase database, Telegram bot, delivery claims, saved evidence and report reservations remain connected to this repository.
 
-1. In Maryam's GitHub account create a fine-grained token, restricted to `munich-ai-job-alert`, with **Actions: read and write**. Metadata read is automatic. It does not need code write permission. Choose an expiry that covers the trial.
-2. Store it directly in the existing scheduler project's Supabase Vault under **github_maryam_radar_token**. Never paste the token into chat, code, logs or an issue. Project: `pqkautrdrsbnuggxwjqz`.
+1. In `kiarashjay` use the existing fine-grained scheduler token with **Actions: read and write**, restricted to `arash-job-radar` and `munich-ai-job-alert`. Keep Arash's repository selected when adding Maryam's. Metadata read is automatic; code write permission is not required.
+2. Store it directly in the existing scheduler project's Supabase Vault under **github_kiarashjay_radar_token**. Never paste the token into chat, code, logs or an issue. Project: `pqkautrdrsbnuggxwjqz`.
 3. The installer in `scripts/install_scheduler.sql` prepares both cron entries paused. After merging the workflows, test `select radar_scheduler.dispatch_maryam('job-alert.yml');`, and inspect only the corresponding `net._http_response` status. HTTP 204 is expected. Test `radar-health.yml` similarly and confirm both workflow runs exist and complete.
 4. Enable the two existing jobs with `cron.alter_job(jobid, active := true)`. Confirm the next scheduled run and a successful scan. Do not treat a queued pg_net request as proof of successful dispatch.
 
@@ -19,7 +19,7 @@ The function uses invoker security in a non-exposed schema; only the cron owner 
 
 ## Rollback
 
-Pause only `maryam-job-radar` and `maryam-job-radar-watchdog`, then revert the scheduling PR. Leave Arash's jobs and Vault token intact. Never reset either radar's notification history or remove delivery claims. The pre-optimization baseline remains available.
+Pause only `maryam-job-radar` and `maryam-job-radar-watchdog`, then revert the scheduling PR. Leave Arash's jobs and the shared Vault token intact. Never reset either radar's notification history or remove delivery claims. The pre-optimization baseline remains available.
 
 ## Twelve-hour Telegram text batches
 
@@ -32,3 +32,7 @@ Report reservations use atomic create-only Storage objects per cutoff. A timeout
 The scheduler installer creates `maryam-daily-job-export` paused. After deploying, call `radar_scheduler.dispatch_maryam_daily_export(true, false)` for a preview, verify HTTP 204 and a successful workflow with private storage roundtrip checks, then enable that cron job. A preview sends no Telegram message and reserves no reporting period. Normal GitHub runner startup may delay actual arrival after the scheduled dispatch.
 
 Rollback: pause only `maryam-daily-job-export` and revert this change. Preserve report reservations, saved evidence and the existing job notification history.
+
+## Owner transfer cutover
+
+For an existing installation, use `scripts/owner_transfer_schedule.sql` to change only Maryam's two dispatch functions after the new owner's token has successfully dispatched a preview (HTTP 204). The installer does not change cron states or reset data. Verify the scan, watchdog and export-preview workflows under `kiarashjay` before considering the migration complete. Preserve the old `github_maryam_radar_token` for rollback; it is no longer used for dispatch after cutover. A code revert alone does not undo a GitHub ownership transfer.
